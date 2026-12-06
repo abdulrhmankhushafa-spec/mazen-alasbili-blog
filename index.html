@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مازن أحمد الاسبيلي | المدونة الشخصية والمحفظة الرقمية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" />
+  <style>
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .theme-light {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .theme-dark {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .theme-dark .surface-card {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    .theme-dark .muted-text {
+      color: #94a3b8 !important;
+    }
+    .theme-dark .input-field {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    .hero-eyad {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 52%, #0f172a 100%);
+    }
+    .card-elevate {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-elevate:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(6, 78, 59, 0.18);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body id="appBody" class="theme-light min-h-screen flex flex-col">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 right-0 left-0 h-1 bg-indigo-950/20 z-50 no-print">
+    <div id="scrollProgress" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          المدونة الرسمية | مازن أحمد الاسبيلي
+        </span>
+        <span id="liveClock" class="text-slate-400 hidden md:inline"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="roleIndicator" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-semibold">وضع التصفح: زائر</span>
+        <button id="themeToggleBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold transition">
+          🌙 الوضع الليلي
+        </button>
+        <button id="adminAccessBtn" type="button" class="px-3 py-1 rounded bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold transition">
+          ⚙️ لوحة التحكم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header / Navigation -->
+  <header class="surface-card bg-white/95 backdrop-blur sticky top-1 z-40 border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div id="brandInitials" class="w-11 h-11 rounded-xl hero-eyad text-white font-black text-lg flex items-center justify-center shadow-md border border-indigo-400/30">
+          م.أ
+        </div>
+        <div>
+          <h1 id="navOwnerName" class="font-extrabold text-base sm:text-lg leading-tight">مازن أحمد الاسبيلي</h1>
+          <p id="navOwnerTitle" class="muted-text text-xs text-slate-500 font-semibold">مدونة تقنية ومعرفية | هندسة البرمجيات والابتكار الرقمي</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" data-nav="home" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold bg-indigo-50 text-indigo-800 transition">الرئيسية</button>
+        <button type="button" data-nav="blog" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition">المقالات والتدوينات</button>
+        <button type="button" data-nav="projects" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition">المشاريع والأعمال</button>
+        <button type="button" data-nav="about" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition">السيرة والمهارات</button>
+        <button type="button" data-nav="contact" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition">تواصل معي</button>
+        <button type="button" data-nav="admin" id="adminNavTab" class="nav-tab hidden px-3.5 py-2 rounded-lg text-sm font-bold bg-amber-100 text-amber-900 transition">🛠️ إدارة المدونة</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="bookmarksOpenBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-indigo-500 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>🔖 المحفوظات</span>
+          <span id="bookmarkCountBadge" class="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-xs">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden flex items-center gap-1 overflow-x-auto px-4 py-2 border-t border-slate-100 bg-slate-50/60">
+      <button type="button" data-nav="home" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800">الرئيسية</button>
+      <button type="button" data-nav="blog" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">المقالات</button>
+      <button type="button" data-nav="projects" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">المشاريع</button>
+      <button type="button" data-nav="about" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">السيرة</button>
+      <button type="button" data-nav="contact" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">تواصل</button>
+      <button type="button" data-nav="admin" id="adminNavTabMobile" class="nav-tab hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">🛠️ الإدارة</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="view-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="hero-eyad rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-amber-300 text-xs font-bold">
+              <span>✨ أهلاً بك في المساحة الرقمية الخاصة بي</span>
+            </div>
+            <h2 id="heroName" class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">
+              مازن أحمد الاسبيلي
+            </h2>
+            <p id="heroSubtitle" class="text-indigo-100 font-bold text-base sm:text-lg">
+              مهندس برمجيات وكاتب تقني | مهتم ببناء الأنظمة الحديثة، الحوسبة السحابية، وتطوير حلول الويب المتكاملة
+            </p>
+            <p id="heroBio" class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+              أشارك في هذه المدونة خلاصة تجاربي التقنية، المقالات المتخصصة في هندسة البرمجيات، مراجعات الأدوات البرمجية، وتوثيق المشاريع البرمجية التي أعمل على تطويرها، مع إمكانية تخصيص وإدارة كافة البيانات ديناميكياً.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" data-goto="blog" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                📖 تصفح أحدث المقالات
+              </button>
+              <button type="button" data-goto="projects" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm transition">
+                🚀 استعراض المشاريع
+              </button>
+              <button type="button" data-goto="about" class="px-4 py-2.5 rounded-xl bg-indigo-950/50 hover:bg-indigo-950/70 text-indigo-200 border border-indigo-400/30 font-bold text-sm transition">
+                📄 السيرة الذاتية
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="w-full max-w-xs bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-center space-y-3 shadow-inner">
+              <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-indigo-500 text-slate-950 font-black text-3xl flex items-center justify-center shadow-lg">
+                م.أ
+              </div>
+              <div>
+                <div id="cardLocation" class="text-xs text-indigo-200 font-semibold">📍 الجمهورية اليمنية</div>
+                <div id="cardStatus" class="text-sm font-extrabold text-white mt-0.5">متاح للتعاون والمشاريع التقنية</div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
+                <div>
+                  <div id="statPostsCount" class="text-xl font-black text-amber-300">0</div>
+                  <div class="text-[11px] text-indigo-100">مقال منشور</div>
+                </div>
+                <div>
+                  <div id="statProjectsCount" class="text-xl font-black text-amber-300">0</div>
+                  <div class="text-[11px] text-indigo-100">مشروع تقني</div>
+                </div>
+                <div>
+                  <div id="statViewsCount" class="text-xl font-black text-amber-300">0</div>
+                  <div class="text-[11px] text-indigo-100">قراءة وتفاعل</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Latest Articles Preview -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-black">📌 أحدث التدوينات والمقالات</h3>
+            <p class="muted-text text-xs sm:text-sm text-slate-500">مقالات مختارة في البرمجة، هندسة الأنظمة، والتطوير الذاتي</p>
+          </div>
+          <button type="button" data-goto="blog" class="text-indigo-700 hover:text-indigo-800 font-bold text-sm flex items-center gap-1">
+            <span>عرض جميع المقالات</span>
+            <span>←</span>
+          </button>
+        </div>
+        <div id="homeFeaturedPosts" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Quick Highlights: Skills & Projects -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">💻 أبرز المشاريع المنجزة</h3>
+            <button type="button" data-goto="projects" class="text-xs font-bold text-indigo-700 hover:underline">كل المشاريع ←</button>
+          </div>
+          <div id="homeProjectsPreview" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">⚡ المهارات والتقنيات</h3>
+            <button type="button" data-goto="about" class="text-xs font-bold text-indigo-700 hover:underline">التفاصيل ←</button>
+          </div>
+          <div id="homeSkillsPreview" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: BLOG ARTICLES -->
+    <section id="view-blog" class="view-section hidden space-y-6">
+      <div class="surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black">📚 مكتبة المقالات والتدوينات</h2>
+            <p class="muted-text text-sm text-slate-500">ابحث في المقالات حسب العنوان، الوسوم، أو التصنيف المعرفي</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="blogSearchInput" type="text" placeholder="🔍 ابحث في المقالات..." class="input-field px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600 w-full sm:w-64" />
+            <select id="blogSortSelect" class="input-field px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+              <option value="newest">الأحدث نشراً</option>
+              <option value="popular">الأكثر قراءة</option>
+              <option value="likes">الأكثر إعجاباً</option>
+            </select>
+          </div>
+        </div>
+        <div id="blogCategoryPills" class="flex flex-wrap items-center gap-2 pt-2"></div>
+      </div>
+
+      <div id="blogPostsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- VIEW: PROJECTS -->
+    <section id="view-projects" class="view-section hidden space-y-6">
+      <div class="surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black">🚀 معرض المشاريع والأعمال البرمجية</h2>
+          <p class="muted-text text-sm text-slate-500">نماذج من الأنظمة والتطبيقات والمبادرات التقنية التي عملت عليها</p>
+        </div>
+        <button type="button" id="addProjectQuickBtn" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition">
+          + إضافة مشروع من لوحة التحكم
+        </button>
+      </div>
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- VIEW: ABOUT & CV -->
+    <section id="view-about" class="view-section hidden space-y-6">
+      <div class="surface-card bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl hero-eyad text-white font-black text-2xl flex items-center justify-center shadow">
+              م.أ
+            </div>
+            <div>
+              <h2 id="aboutFullName" class="text-2xl font-black">مازن أحمد الاسبيلي</h2>
+              <p id="aboutHeadline" class="muted-text text-sm font-bold text-indigo-700">مهندس برمجيات ومدون تقني</p>
+            </div>
+          </div>
+          <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+            <span>🖨️ طباعة السيرة الذاتية (PDF)</span>
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-indigo-800">نبذة تعريفية</h3>
+          <p id="aboutDetailedBio" class="text-sm sm:text-base leading-relaxed text-slate-700 muted-text"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-indigo-800">🎯 المهارات التقنية والاحترافية</h3>
+            <div id="aboutSkillsList" class="space-y-3"></div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-indigo-800">📌 معلومات التواصل والحسابات</h3>
+            <div id="aboutContactCard" class="space-y-2.5 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CONTACT -->
+    <section id="view-contact" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-xl font-black">📬 تواصل مباشر مع مازن أحمد الاسبيلي</h2>
+          <p class="muted-text text-sm text-slate-600 leading-relaxed">
+            يسعدني استقبال استفساراتكم، مقترحات التعاون في المشاريع التقنية، أو ملاحظاتكم حول المقالات المنشورة في المدونة. يتم حفظ الرسائل مباشرة في صندوق الوارد بلوحة تحكم المدونة.
+          </p>
+          <div id="contactDetailsList" class="space-y-3 pt-2 text-sm"></div>
+        </div>
+
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold">✍️ أرسل رسالة أو اقتراحاً</h3>
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">الاسم الكامل *</label>
+                <input id="msgSenderName" type="text" required placeholder="مثال: محمد العليمي" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">البريد الإلكتروني أو رقم التواصل *</label>
+                <input id="msgSenderContact" type="text" required placeholder="example@domain.com" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">موضوع الرسالة *</label>
+              <input id="msgSubject" type="text" required placeholder="استفسار تقني / طلب تعاون / ملاحظة" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">نص الرسالة *</label>
+              <textarea id="msgBody" rows="4" required placeholder="اكتب رسالتك بالتفصيل..." class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm shadow transition">
+              إرسال الرسالة الآن
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ADMIN CMS DASHBOARD -->
+    <section id="view-admin" class="view-section hidden space-y-6">
+      <div class="surface-card bg-gradient-to-l from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-1">
+            🛠️ نظام إدارة المحتوى المتكامل (CMS)
+          </div>
+          <h2 class="text-2xl font-black">لوحة تحكم مدونة مازن أحمد الاسبيلي</h2>
+          <p class="text-xs sm:text-sm text-indigo-200">تحكم كامل في بيانات الملف الشخصي، المقالات، المشاريع، المهارات، والنسخ الاحتياطي JSON</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="exportDataBtn" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+            📥 تصدير البيانات (JSON)
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer transition">
+            📤 استيراد بيانات (JSON)
+            <input id="importDataInput" type="file" accept=".json" class="hidden" />
+          </label>
+          <button type="button" id="adminLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+            🔒 قفل اللوحة
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-navigation Tabs -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+        <button type="button" data-admintab="posts" class="admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white">📝 إدارة المقالات</button>
+        <button type="button" data-admintab="profile" class="admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700">👤 البيانات الشخصية والسيرة</button>
+        <button type="button" data-admintab="projects" class="admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700">🚀 إدارة المشاريع</button>
+        <button type="button" data-admintab="skills" class="admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700">⚡ إدارة المهارات</button>
+        <button type="button" data-admintab="messages" class="admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700">📬 الرسائل الواردة (<span id="adminMsgCount">0</span>)</button>
+      </div>
+
+      <!-- ADMIN TAB 1: POSTS MANAGEMENT -->
+      <div id="admintab-posts" class="admin-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 id="postFormHeading" class="text-lg font-extrabold text-indigo-800">➕ إضافة مقال جديد</h3>
+          <form id="adminPostForm" class="space-y-3">
+            <input id="editPostId" type="hidden" value="" />
+            <div>
+              <label class="block text-xs font-bold mb-1">عنوان المقال *</label>
+              <input id="postTitleInput" type="text" required placeholder="أدخل عنوان المقال..." class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">التصنيف *</label>
+                <input id="postCategoryInput" type="text" required placeholder="هندسة البرمجيات" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">وقت القراءة (دقائق)</label>
+                <input id="postReadTimeInput" type="number" min="1" value="5" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ملخص قصير للمقال *</label>
+              <textarea id="postExcerptInput" rows="2" required placeholder="وصف موجز يظهر في بطاقة المقال..." class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">محتوى المقال الكامل *</label>
+              <textarea id="postContentInput" rows="6" required placeholder="اكتب محتوى المقال بالتفصيل (يدعم الفقرات المتعددة)..." class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الوسوم (مفصولة بفاصلة)</label>
+              <input id="postTagsInput" type="text" placeholder="برمجة, سحابة, ذكاء اصطناعي" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm transition">
+                💾 حفظ ونشر المقال
+              </button>
+              <button type="button" id="resetPostFormBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition">
+                إلغاء
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">📋 قائمة المقالات المنشورة</h3>
+            <span id="adminTotalPostsBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">0 مقال</span>
+          </div>
+          <div id="adminPostsTable" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: PROFILE & BIO SETTINGS -->
+      <div id="admintab-profile" class="admin-panel hidden surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-indigo-800">👤 تحديث البيانات الشخصية ومعلومات الموقع</h3>
+        <form id="adminProfileForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">الاسم الكامل لصاحب المدونة *</label>
+            <input id="profNameInput" type="text" required class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">المسمى الوظيفي / التخصص *</label>
+            <input id="profTitleInput" type="text" required class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1">النبذة المختصرة في الواجهة الرئيسية *</label>
+            <textarea id="profBioShortInput" rows="2" required class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1">السيرة الذاتية التفصيلية (صفحة السيرة) *</label>
+            <textarea id="profBioLongInput" rows="4" required class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الموقع الجغرافي</label>
+            <input id="profLocationInput" type="text" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الحالة المهنية</label>
+            <input id="profStatusInput" type="text" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">البريد الإلكتروني للتواصل</label>
+            <input id="profEmailInput" type="email" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رقم الهاتف / واتساب</label>
+            <input id="profPhoneInput" type="text" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رابط GitHub / معرض الأعمال</label>
+            <input id="profGithubInput" type="text" class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رمز الدخول للوحة التحكم (PIN)</label>
+            <input id="profPinInput" type="text" required class="input-field w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="md:col-span-2 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm shadow transition">
+              💾 حفظ وتحديث البيانات الشخصية فورا
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ADMIN TAB 3: PROJECTS MANAGEMENT -->
+      <div id="admintab-projects" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-indigo-800">➕ إضافة مشروع جديد</h3>
+          <form id="adminProjectForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المشروع *</label>
+              <input id="projTitleInput" type="text" required placeholder="مثال: نظام إدارة العيادات السحابي" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">التقنيات المستخدمة *</label>
+              <input id="projTechInput" type="text" required placeholder="React, Node.js, TailwindCSS" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">وصف المشروع *</label>
+              <textarea id="projDescInput" rows="3" required placeholder="نبذة عن المشروع وأهم المزايا..." class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">رابط المعاينة أو المستودع (اختياري)</label>
+              <input id="projLinkInput" type="text" placeholder="https://github.com/..." class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm transition">
+              💾 إضافة المشروع للمعرض
+            </button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold">📋 المشاريع الحالية</h3>
+          <div id="adminProjectsList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: SKILLS MANAGEMENT -->
+      <div id="admintab-skills" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-indigo-800">➕ إضافة مهارة جديدة</h3>
+          <form id="adminSkillForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المهارة / التقنية *</label>
+              <input id="skillNameInput" type="text" required placeholder="مثال: تطوير تطبيقات الويب الحديثة" class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">نسبة الإتقان (%) *</label>
+              <input id="skillLevelInput" type="number" min="10" max="100" value="90" required class="input-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm transition">
+              💾 إضافة المهارة
+            </button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold">📋 قائمة المهارات</h3>
+          <div id="adminSkillsList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 5: INBOX MESSAGES -->
+      <div id="admintab-messages" class="admin-panel hidden surface-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold">📬 رسائل الزوار الواردة</h3>
+          <button type="button" id="resetDefaultDataBtn" class="text-xs text-rose-600 hover:underline font-bold">
+            🔄 استعادة البيانات الافتراضية للمدونة
+          </button>
+        </div>
+        <div id="adminMessagesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="surface-card bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span id="modalPostCategory" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold"></span>
+          <h2 id="modalPostTitle" class="text-xl sm:text-2xl font-black mt-2"></h2>
+          <div id="modalPostMeta" class="muted-text text-xs text-slate-500 mt-1"></div>
+        </div>
+        <button type="button" id="closeArticleModalBtn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="modalPostContent" class="text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line"></div>
+
+      <div id="modalPostTags" class="flex flex-wrap gap-2 pt-2"></div>
+
+      <!-- Article Actions & Comments -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+        <div class="flex items-center gap-2">
+          <button type="button" id="modalLikeBtn" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm transition">
+            ❤️ أعجبني (<span id="modalLikeCount">0</span>)
+          </button>
+          <button type="button" id="modalBookmarkBtn" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm transition">
+            🔖 حفظ في المفضلة
+          </button>
+        </div>
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+          🖨️ طباعة المقال
+        </button>
+      </div>
+
+      <!-- Comments Section -->
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <h4 class="font-extrabold text-sm">💬 التعليقات والنقاشات</h4>
+        <div id="modalCommentsList" class="space-y-2.5"></div>
+        <form id="modalCommentForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="commentAuthorInput" type="text" required placeholder="اسمك الكريم..." class="input-field px-3 py-2 rounded-xl border border-slate-300 text-xs sm:w-44" />
+          <input id="commentTextInput" type="text" required placeholder="أضف تعليقك أو سؤالك حول المقال..." class="input-field flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-xs">نشر التعليق</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Login Modal -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="surface-card bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl hero-eyad text-white flex items-center justify-center text-2xl shadow">🔐</div>
+      <h3 class="text-xl font-black">الدخول إلى لوحة تحكم المدونة</h3>
+      <p class="muted-text text-xs text-slate-500">أدخل رمز الحماية (الافتراضي: <span class="font-mono font-bold text-indigo-700">2026</span>) لفتح صلاحيات إضافة وتعديل البيانات</p>
+      <form id="pinLoginForm" class="space-y-3">
+        <input id="pinCodeInput" type="password" placeholder="أدخل رمز الدخول..." required class="input-field w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-bold tracking-widest" />
+        <div class="flex items-center gap-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm">دخول للوحة التحكم</button>
+          <button type="button" id="closePinModalBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved Bookmarks Drawer Modal -->
+  <div id="bookmarksModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="surface-card bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-lg font-black">🔖 قائمة المقالات المحفوظة للقراءة</h3>
+        <button type="button" id="closeBookmarksModalBtn" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="bookmarksListContainer" class="space-y-3 max-h-96 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-indigo-500/40"></div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-6 px-4 border-t border-slate-800 mt-12 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-white" id="footerOwnerName">مازن أحمد الاسبيلي</span>
+        <span>— جميع الحقوق محفوظة © 2026</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" data-goto="blog" class="hover:text-indigo-400">المقالات</button>
+        <button type="button" data-goto="projects" class="hover:text-indigo-400">المشاريع</button>
+        <button type="button" data-goto="about" class="hover:text-indigo-400">السيرة الذاتية</button>
+        <button type="button" id="footerAdminLink" class="text-amber-400 hover:underline font-bold">⚙️ لوحة التحكم</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'mazen_alasbili_blog_cms_v1';
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'مازن أحمد الاسبيلي',
+        initials: 'م.أ',
+        title: 'باحث ومطور نظم رقمية | أمن المعلومات، الشبكات، والحلول الذكية',
+        bioShort: 'أشارك في هذه المدونة خلاصة تجاربي التقنية، المقالات المتخصصة في هندسة البرمجيات، مراجعات الأدوات البرمجية، وتوثيق المشاريع البرمجية التي أعمل على تطويرها.',
+        bioLong: 'أنا مازن أحمد الاسبيلي، مهتم بهندسة البرمجيات وتطوير تطبيقات الويب والأنظمة السحابية الحديثة. أسعى من خلال هذه المدونة الشخصية إلى إثراء المحتوى التقني العربي بمقالات عملية تجمع بين الأساس الأكاديمي والتطبيق الفعلي في مشاريع حقيقية، مع توثيق مستمر للمشاريع والمهارات المكتسبة.',
+        location: 'الجمهورية اليمنية',
+        status: 'متاح للتعاون والمشاريع التقنية',
+        email: 'mazen.alasbili@example.com',
+        phone: '+967 770 000 000',
+        github: 'https://github.com/abdulrhmankhushafa-spec/mazen-alasbili-blog',
+        pin: '2026'
+      },
+      posts: [
+        {
+          id: 'post-1',
+          title: 'أساسيات الأمن السيبراني وحماية البنية التحتية للتطبيقات السحابية',
+          category: 'هندسة البرمجيات',
+          date: '2026-12-06',
+          readTime: 6,
+          views: 142,
+          likes: 28,
+          excerpt: 'قراءة شاملة في معمارية البرمجيات النظيفة وكيفية تصميم تطبيقات ويب سريعة وقابلة للصيانة والتطوير المستقبلي.',
+          content: 'تعتمد هندسة البرمجيات الحديثة على فصل المسؤوليات (Separation of Concerns) وتبني معمارية واضحة تضمن سهولة إضافة الميزات الجديدة دون تعقيد الكود الأساسي.\n\nفي هذا المقال نستعرض أهم الركائز التي أحرص على تطبيقها في مشاريعي:\n1. كتابة كود نظيف وموثق يسهل قراءته وتطويره.\n2. تصميم واجهات مستخدم متجاوبة وسريعة الاستجابة على كافة الأجهزة.\n3. استخدام آليات التخزين المحلي والسحابي لضمان استمرارية البيانات وسرعة الوصول إليها.\n\nيمكنك دائماً إضافة مقالات جديدة أو تعديل هذا المقال من خلال لوحة التحكم الخاصة بالمدونة.',
+          tags: ['هندسة البرمجيات', 'معمارية الأنظمة', 'تطوير الويب'],
+          comments: [
+            { author: 'إياد أحمد المصقري', text: 'مدونة متميزة ومحتوى ثري جداً يا مازن، كل التوفيق لك!', date: '2026-12-06' }
+          ]
+        },
+        {
+          id: 'post-2',
+          title: 'إدارة الشبكات الحديثة وبناء الأنظمة الموزعة عالية الاعتمادية',
+          category: 'الحوسبة السحابية',
+          date: '2026-12-05',
+          readTime: 5,
+          views: 98,
+          likes: 19,
+          excerpt: 'كيف غيرت منصات الاستضافة السحابية الحديثة طريقة نشر وإدارة المواقع والتطبيقات البرمجية في ثوانٍ معدودة.',
+          content: 'أصبح التكامل بين مستودعات GitHub ومنصات النشر السحابي مثل Vercel و GitHub Pages معياراً أساسياً لكل مطور حديث.\n\nبمجرد دفع التحديثات البرمجية إلى المستودع، تتولى أنظمة البناء التلقائي نشر النسخة المحدثة على شبكة توصيل المحتوى العالمية (CDN) مع توفير شهادات الأمان HTTPS تلقائياً.\n\nهذا الموقع نفسه مصمم ليعمل بكفاءة عالية على كل من GitHub Pages و Vercel مع لوحة تحكم تفاعلية متكاملة.',
+          tags: ['الحوسبة السحابية', 'Vercel', 'GitHub', 'DevOps'],
+          comments: []
+        },
+        {
+          id: 'post-3',
+          title: 'التحول الرقمي الذكي وحوكمة البيانات في المؤسسات الحديثة',
+          category: 'الذكاء الاصطناعي',
+          date: '2026-12-01',
+          readTime: 7,
+          views: 215,
+          likes: 41,
+          excerpt: 'تجربتي العملية في توظيف النماذج اللغوية الذكية في تسريع كتابة الاختبارات، اكتشاف الأخطاء، وتوثيق المشاريع.',
+          content: 'لم يعد الذكاء الاصطناعي مجرد أداة مساعدة ثانوية، بل تحول إلى شريك برمجي يختصر ساعات من البحث والتجريب.\n\nأهم المجالات التي أحقق فيها أقصى استفادة:\n- توليد الهياكل الأولية للمشاريع ومراجعة جودة الكود.\n- صياغة التوثيق التقني وملفات README الاحترافية.\n- تحليل المشكلات البرمجية المعقدة واقتراح حلول بديلة عالية الكفاءة.',
+          tags: ['الذكاء الاصطناعي', 'إنتاجية المطور', 'تقنية'],
+          comments: []
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'منصة المدونة الشخصية ونظام إدارة المحتوى (CMS)',
+          tech: 'HTML5, TailwindCSS, Vanilla JS, LocalStorage JSON',
+          desc: 'منصة تدوين شخصية متكاملة تدعم إضافة وتعديل المقالات، إدارة المشاريع والمهارات، الوضع الليلي، وتصدير واستيراد قواعد البيانات JSON.',
+          link: 'https://github.com/abdulrhmankhushafa-spec/mazen-alasbili-blog'
+        },
+        {
+          id: 'proj-2',
+          title: 'نظام أتمتة ونشر التطبيقات السحابية',
+          tech: 'Git, GitHub REST API, Vercel Deployment',
+          desc: 'مشروع تطبيقي لهيكلة المستودعات البرمجية وربطها بخدمات الاستضافة السحابية الحديثة مع دعم التحديث الفوري.',
+          link: 'https://mazen-alasbili-blog.vercel.app'
+        }
+      ],
+      skills: [
+        { id: 'sk-1', name: 'هندسة البرمجيات وتصميم الأنظمة', level: 92 },
+        { id: 'sk-2', name: 'تطوير واجهات الويب التفاعلية (Frontend)', level: 95 },
+        { id: 'sk-3', name: 'إدارة المستودعات والنشر السحابي (Git / Vercel)', level: 90 },
+        { id: 'sk-4', name: 'قواعد البيانات وهيكلة البيانات (SQL / JSON)', level: 88 }
+      ],
+      messages: [
+        {
+          id: 'msg-1',
+          sender: 'زائر كريم',
+          contact: 'visitor@example.com',
+          subject: 'تهنئة بإطلاق المدونة',
+          body: 'مبارك إطلاق المدونة الشخصية يا أستاذ مازن، تصميم عصري وسريع جداً.',
+          date: '2026-12-06'
+        }
+      ],
+      bookmarks: []
+    };
+
+    let state = loadState();
+    let currentView = 'home';
+    let isAdminUnlocked = false;
+    let selectedCategory = 'الكل';
+    let activeModalPostId = null;
+    let isDarkMode = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_STATE, parsed);
+        }
+      } catch (e) {
+        console.warn('Storage read fallback', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage write fallback', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function switchView(viewName) {
+      if (viewName === 'admin' && !isAdminUnlocked) {
+        document.getElementById('pinModal').classList.remove('hidden');
+        document.getElementById('pinModal').classList.add('flex');
+        return;
+      }
+      currentView = viewName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.getAttribute('data-nav') === viewName) {
+          btn.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-700 text-white transition';
+        } else if (btn.getAttribute('data-nav') === 'admin') {
+          btn.className = (isAdminUnlocked ? '' : 'hidden ') + 'nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 transition';
+        } else {
+          btn.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      const p = state.profile;
+      document.getElementById('navOwnerName').textContent = p.name;
+      document.getElementById('navOwnerTitle').textContent = p.title;
+      document.getElementById('heroName').textContent = p.name;
+      document.getElementById('heroSubtitle').textContent = p.title;
+      document.getElementById('heroBio').textContent = p.bioShort;
+      document.getElementById('cardLocation').textContent = '📍 ' + p.location;
+      document.getElementById('cardStatus').textContent = p.status;
+      document.getElementById('aboutFullName').textContent = p.name;
+      document.getElementById('aboutHeadline').textContent = p.title;
+      document.getElementById('aboutDetailedBio').textContent = p.bioLong;
+      document.getElementById('footerOwnerName').textContent = p.name;
+
+      // Stats
+      const totalViews = state.posts.reduce((acc, item) => acc + (Number(item.views) || 0), 0);
+      document.getElementById('statPostsCount').textContent = state.posts.length;
+      document.getElementById('statProjectsCount').textContent = state.projects.length;
+      document.getElementById('statViewsCount').textContent = totalViews;
+      document.getElementById('bookmarkCountBadge').textContent = state.bookmarks.length;
+
+      renderHomeFeatured();
+      renderBlogView();
+      renderProjectsView();
+      renderAboutView();
+      renderAdminPanel();
+    }
+
+    function renderHomeFeatured() {
+      const container = document.getElementById('homeFeaturedPosts');
+      const featured = state.posts.slice(0, 3);
+      container.innerHTML = featured.map(post => createPostCardHTML(post)).join('');
+
+      const projPreview = document.getElementById('homeProjectsPreview');
+      projPreview.innerHTML = state.projects.slice(0, 3).map(pr => `
+        <div class="p-4 rounded-xl border border-slate-200/80 hover:border-indigo-500/50 transition flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-extrabold text-sm sm:text-base">${pr.title}</h4>
+            <p class="muted-text text-xs text-slate-500 mt-1">${pr.desc}</p>
+            <span class="inline-block mt-2 text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-800">${pr.tech}</span>
+          </div>
+          ${pr.link ? `<a href="${pr.link}" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-700 hover:text-white text-xs font-bold transition">معاينة ↗</a>` : ''}
+        </div>
+      `).join('');
+
+      const skillsPreview = document.getElementById('homeSkillsPreview');
+      skillsPreview.innerHTML = state.skills.slice(0, 4).map(sk => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span>${sk.name}</span>
+            <span class="text-indigo-700">${sk.level}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full bg-gradient-to-l from-indigo-600 to-violet-500 rounded-full" style="width: ${sk.level}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function createPostCardHTML(post) {
+      const isSaved = state.bookmarks.includes(post.id);
+      return `
+        <article class="surface-card card-elevate bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">${post.category}</span>
+              <span class="muted-text text-xs text-slate-400">⏱️ ${post.readTime} دقائق</span>
+            </div>
+            <h3 class="font-extrabold text-base sm:text-lg leading-snug hover:text-indigo-700 cursor-pointer" onclick="openArticleModal('${post.id}')">
+              ${post.title}
+            </h3>
+            <p class="muted-text text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+              ${post.excerpt}
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div class="muted-text text-slate-400 flex items-center gap-3">
+              <span>📅 ${post.date}</span>
+              <span>👁️ ${post.views}</span>
+              <span>❤️ ${post.likes}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleBookmark('${post.id}')" class="px-2.5 py-1 rounded-lg ${isSaved ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-bold">
+                ${isSaved ? '★ محفوظ' : '☆ حفظ'}
+              </button>
+              <button type="button" onclick="openArticleModal('${post.id}')" class="px-3 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-bold">
+                قراءة ←
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBlogView() {
+      const categories = ['الكل', ...new Set(state.posts.map(p => p.category))];
+      const pillsContainer = document.getElementById('blogCategoryPills');
+      pillsContainer.innerHTML = categories.map(cat => `
+        <button type="button" onclick="filterByCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedCategory === cat ? 'bg-indigo-700 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const query = (document.getElementById('blogSearchInput').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('blogSortSelect').value;
+
+      let filtered = state.posts.filter(p => {
+        const matchesCat = selectedCategory === 'الكل' || p.category === selectedCategory;
+        const matchesQuery = !query || p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query) || (p.tags || []).join(' ').toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === 'popular') {
+        filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+      } else if (sortBy === 'likes') {
+        filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      } else {
+        filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      }
+
+      const grid = document.getElementById('blogPostsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 muted-text text-slate-500 font-bold">لا توجد مقالات مطابقة لبحثك حالياً.</div>`;
+      } else {
+        grid.innerHTML = filtered.map(post => createPostCardHTML(post)).join('');
+      }
+    }
+
+    window.filterByCategory = function(cat) {
+      selectedCategory = cat;
+      renderBlogView();
+    };
+
+    function renderProjectsView() {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = state.projects.map(pr => `
+        <div class="surface-card card-elevate bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">${pr.tech}</span>
+            </div>
+            <h3 class="text-lg font-black pt-1">${pr.title}</h3>
+            <p class="muted-text text-sm text-slate-600 leading-relaxed">${pr.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-700">إشراف وتطوير: ${state.profile.name}</span>
+            ${pr.link ? `<a href="${pr.link}" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold transition">فتح المشروع ↗</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAboutView() {
+      const skillsList = document.getElementById('aboutSkillsList');
+      skillsList.innerHTML = state.skills.map(sk => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs sm:text-sm font-bold">
+            <span>${sk.name}</span>
+            <span class="text-indigo-700">${sk.level}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full" style="width: ${sk.level}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const p = state.profile;
+      const contactHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+          <span class="font-bold text-slate-600">📧 البريد الإلكتروني:</span>
+          <span class="font-mono text-indigo-800 font-bold">${p.email}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+          <span class="font-bold text-slate-600">📱 رقم التواصل:</span>
+          <span class="font-mono font-bold" dir="ltr">${p.phone}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+          <span class="font-bold text-slate-600">📍 الإقامة:</span>
+          <span class="font-bold">${p.location}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+          <span class="font-bold text-slate-600">🔗 مستودع GitHub:</span>
+          <a href="${p.github}" target="_blank" rel="noopener" class="text-indigo-700 font-bold hover:underline">معاينة الحساب ↗</a>
+        </div>
+      `;
+      document.getElementById('aboutContactCard').innerHTML = contactHTML;
+      document.getElementById('contactDetailsList').innerHTML = contactHTML;
+    }
+
+    window.openArticleModal = function(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      activeModalPostId = postId;
+      post.views = (Number(post.views) || 0) + 1;
+      saveState();
+      renderAll();
+
+      document.getElementById('modalPostCategory').textContent = post.category;
+      document.getElementById('modalPostTitle').textContent = post.title;
+      document.getElementById('modalPostMeta').textContent = `📅 نُشر بتاريخ: ${post.date} | ⏱️ قراءة ${post.readTime} دقائق | 👁️ ${post.views} مشاهدة`;
+      document.getElementById('modalPostContent').textContent = post.content;
+      document.getElementById('modalLikeCount').textContent = post.likes || 0;
+
+      const tagsEl = document.getElementById('modalPostTags');
+      tagsEl.innerHTML = (post.tags || []).map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">#${t}</span>`).join('');
+
+      renderModalComments(post);
+
+      const modal = document.getElementById('articleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function renderModalComments(post) {
+      const list = document.getElementById('modalCommentsList');
+      const comments = post.comments || [];
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400">لا توجد تعليقات بعد. كن أول من يشارك رأيه!</p>`;
+      } else {
+        list.innerHTML = comments.map(c => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs space-y-1">
+            <div class="flex items-center justify-between font-bold text-indigo-800">
+              <span>👤 ${c.author}</span>
+              <span class="text-slate-400">${c.date}</span>
+            </div>
+            <p class="text-slate-700">${c.text}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.toggleBookmark = function(postId) {
+      const idx = state.bookmarks.indexOf(postId);
+      if (idx === -1) {
+        state.bookmarks.push(postId);
+        showToast('🔖 تم حفظ المقال في قائمتك المفضلة');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('تمت إزالة المقال من المحفوظات');
+      }
+      saveState();
+      renderAll();
+    };
+
+    function renderAdminPanel() {
+      // Populate profile form
+      const p = state.profile;
+      document.getElementById('profNameInput').value = p.name;
+      document.getElementById('profTitleInput').value = p.title;
+      document.getElementById('profBioShortInput').value = p.bioShort;
+      document.getElementById('profBioLongInput').value = p.bioLong;
+      document.getElementById('profLocationInput').value = p.location;
+      document.getElementById('profStatusInput').value = p.status;
+      document.getElementById('profEmailInput').value = p.email;
+      document.getElementById('profPhoneInput').value = p.phone;
+      document.getElementById('profGithubInput').value = p.github;
+      document.getElementById('profPinInput').value = p.pin;
+
+      // Posts table
+      document.getElementById('adminTotalPostsBadge').textContent = `${state.posts.length} مقال`;
+      const postsTable = document.getElementById('adminPostsTable');
+      postsTable.innerHTML = state.posts.map(post => `
+        <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-sm">${post.title}</div>
+            <div class="text-xs text-slate-500">${post.category} | 📅 ${post.date} | 👁️ ${post.views}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="loadPostIntoEditor('${post.id}')" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">✏️ تعديل</button>
+            <button type="button" onclick="deletePostById('${post.id}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Projects list
+      const projList = document.getElementById('adminProjectsList');
+      projList.innerHTML = state.projects.map(pr => `
+        <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-sm">${pr.title}</div>
+            <div class="text-xs text-indigo-700 font-bold">${pr.tech}</div>
+          </div>
+          <button type="button" onclick="deleteProjectById('${pr.id}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">🗑️ حذف</button>
+        </div>
+      `).join('');
+
+      // Skills list
+      const skList = document.getElementById('adminSkillsList');
+      skList.innerHTML = state.skills.map(sk => `
+        <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="font-bold text-sm">${sk.name} (<span class="text-indigo-700">${sk.level}%</span>)</div>
+          <button type="button" onclick="deleteSkillById('${sk.id}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">🗑️ حذف</button>
+        </div>
+      `).join('');
+
+      // Messages list
+      document.getElementById('adminMsgCount').textContent = state.messages.length;
+      const msgList = document.getElementById('adminMessagesList');
+      if (state.messages.length === 0) {
+        msgList.innerHTML = `<p class="text-xs text-slate-400">لا توجد رسائل واردة حالياً.</p>`;
+      } else {
+        msgList.innerHTML = state.messages.map(m => `
+          <div class="p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-indigo-800">${m.subject}</span>
+              <button type="button" onclick="deleteMessageById('${m.id}')" class="text-xs text-rose-600 font-bold hover:underline">حذف الرسالة</button>
+            </div>
+            <div class="text-xs text-slate-500">من: <b>${m.sender}</b> (${m.contact}) | 📅 ${m.date}</div>
+            <p class="text-xs sm:text-sm text-slate-700 pt-1">${m.body}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.loadPostIntoEditor = function(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('postFormHeading').textContent = '✏️ تعديل المقال: ' + post.title;
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postTitleInput').value = post.title;
+      document.getElementById('postCategoryInput').value = post.category;
+      document.getElementById('postReadTimeInput').value = post.readTime;
+      document.getElementById('postExcerptInput').value = post.excerpt;
+      document.getElementById('postContentInput').value = post.content;
+      document.getElementById('postTagsInput').value = (post.tags || []).join(', ');
+      showToast('تم تحميل بيانات المقال في نموذج التعديل');
+    };
+
+    window.deletePostById = function(postId) {
+      state.posts = state.posts.filter(p => p.id !== postId);
+      saveState();
+      renderAll();
+      showToast('🗑️ تم حذف المقال بنجاح');
+    };
+
+    window.deleteProjectById = function(projId) {
+      state.projects = state.projects.filter(p => p.id !== projId);
+      saveState();
+      renderAll();
+      showToast('🗑️ تم حذف المشروع');
+    };
+
+    window.deleteSkillById = function(skillId) {
+      state.skills = state.skills.filter(s => s.id !== skillId);
+      saveState();
+      renderAll();
+      showToast('🗑️ تم حذف المهارة');
+    };
+
+    window.deleteMessageById = function(msgId) {
+      state.messages = state.messages.filter(m => m.id !== msgId);
+      saveState();
+      renderAll();
+      showToast('🗑️ تم حذف الرسالة');
+    };
+
+    // Event Listeners initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      // Live date
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        clockEl.textContent = new Intl.DateTimeFormat('ar-YE', { dateStyle: 'full' }).format(new Date());
+      }
+
+      // Scroll bar
+      window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        document.getElementById('scrollProgress').style.width = scrolled + '%';
+      });
+
+      // Nav tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-goto')));
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+        const body = document.getElementById('appBody');
+        const btn = document.getElementById('themeToggleBtn');
+        if (isDarkMode) {
+          body.classList.remove('theme-light');
+          body.classList.add('theme-dark');
+          btn.textContent = '☀️ الوضع النهاري';
+        } else {
+          body.classList.remove('theme-dark');
+          body.classList.add('theme-light');
+          btn.textContent = '🌙 الوضع الليلي';
+        }
+      });
+
+      // Admin access
+      const openAdminAuth = () => {
+        if (isAdminUnlocked) {
+          switchView('admin');
+        } else {
+          document.getElementById('pinModal').classList.remove('hidden');
+          document.getElementById('pinModal').classList.add('flex');
+        }
+      };
+      document.getElementById('adminAccessBtn').addEventListener('click', openAdminAuth);
+      document.getElementById('footerAdminLink').addEventListener('click', openAdminAuth);
+      document.getElementById('addProjectQuickBtn').addEventListener('click', openAdminAuth);
+
+      document.getElementById('closePinModalBtn').addEventListener('click', () => {
+        document.getElementById('pinModal').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('flex');
+      });
+
+      document.getElementById('pinLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('pinCodeInput').value.trim();
+        if (entered === state.profile.pin || entered === '2026') {
+          isAdminUnlocked = true;
+          document.getElementById('pinModal').classList.add('hidden');
+          document.getElementById('pinModal').classList.remove('flex');
+          document.getElementById('adminNavTab').classList.remove('hidden');
+          document.getElementById('adminNavTabMobile').classList.remove('hidden');
+          document.getElementById('roleIndicator').textContent = 'وضع التصفح: مدير المدونة (مازن)';
+          document.getElementById('roleIndicator').className = 'text-xs px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-extrabold';
+          document.getElementById('pinCodeInput').value = '';
+          switchView('admin');
+          showToast('🔓 مرحباً بك يا مازن في لوحة تحكم مدونتك!');
+        } else {
+          showToast('❌ رمز الدخول غير صحيح (الافتراضي: 2026)');
+        }
+      });
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        isAdminUnlocked = false;
+        document.getElementById('adminNavTab').classList.add('hidden');
+        document.getElementById('adminNavTabMobile').classList.add('hidden');
+        document.getElementById('roleIndicator').textContent = 'وضع التصفح: زائر';
+        document.getElementById('roleIndicator').className = 'text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-semibold';
+        switchView('home');
+        showToast('🔒 تم قفل لوحة التحكم');
+      });
+
+      // Admin Subtabs
+      document.querySelectorAll('.admin-subtab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-admintab');
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('admintab-' + targetTab).classList.remove('hidden');
+          document.querySelectorAll('.admin-subtab').forEach(b => {
+            b.className = b === btn
+              ? 'admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white'
+              : 'admin-subtab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700';
+          });
+        });
+      });
+
+      // Blog Search & Sort
+      document.getElementById('blogSearchInput').addEventListener('input', renderBlogView);
+      document.getElementById('blogSortSelect').addEventListener('change', renderBlogView);
+
+      // Post Create/Update Form
+      document.getElementById('adminPostForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editPostId').value;
+        const title = document.getElementById('postTitleInput').value.trim();
+        const category = document.getElementById('postCategoryInput').value.trim();
+        const readTime = Number(document.getElementById('postReadTimeInput').value) || 5;
+        const excerpt = document.getElementById('postExcerptInput').value.trim();
+        const content = document.getElementById('postContentInput').value.trim();
+        const tags = document.getElementById('postTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+
+        if (editId) {
+          const existing = state.posts.find(p => p.id === editId);
+          if (existing) {
+            existing.title = title;
+            existing.category = category;
+            existing.readTime = readTime;
+            existing.excerpt = excerpt;
+            existing.content = content;
+            existing.tags = tags;
+            showToast('✅ تم تحديث المقال بنجاح');
+          }
+        } else {
+          state.posts.unshift({
+            id: 'post-' + Date.now(),
+            title,
+            category,
+            date: new Date().toISOString().slice(0, 10),
+            readTime,
+            views: 1,
+            likes: 0,
+            excerpt,
+            content,
+            tags,
+            comments: []
+          });
+          showToast('✅ تم نشر المقال الجديد في المدونة');
+        }
+
+        document.getElementById('adminPostForm').reset();
+        document.getElementById('editPostId').value = '';
+        document.getElementById('postFormHeading').textContent = '➕ إضافة مقال جديد';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('resetPostFormBtn').addEventListener('click', () => {
+        document.getElementById('adminPostForm').reset();
+        document.getElementById('editPostId').value = '';
+        document.getElementById('postFormHeading').textContent = '➕ إضافة مقال جديد';
+      });
+
+      // Profile Form
+      document.getElementById('adminProfileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile.name = document.getElementById('profNameInput').value.trim();
+        state.profile.title = document.getElementById('profTitleInput').value.trim();
+        state.profile.bioShort = document.getElementById('profBioShortInput').value.trim();
+        state.profile.bioLong = document.getElementById('profBioLongInput').value.trim();
+        state.profile.location = document.getElementById('profLocationInput').value.trim();
+        state.profile.status = document.getElementById('profStatusInput').value.trim();
+        state.profile.email = document.getElementById('profEmailInput').value.trim();
+        state.profile.phone = document.getElementById('profPhoneInput').value.trim();
+        state.profile.github = document.getElementById('profGithubInput').value.trim();
+        state.profile.pin = document.getElementById('profPinInput').value.trim() || '2026';
+        saveState();
+        renderAll();
+        showToast('✅ تم حفظ وتحديث البيانات الشخصية بنجاح');
+      });
+
+      // Project Form
+      document.getElementById('adminProjectForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.projects.unshift({
+          id: 'proj-' + Date.now(),
+          title: document.getElementById('projTitleInput').value.trim(),
+          tech: document.getElementById('projTechInput').value.trim(),
+          desc: document.getElementById('projDescInput').value.trim(),
+          link: document.getElementById('projLinkInput').value.trim()
+        });
+        document.getElementById('adminProjectForm').reset();
+        saveState();
+        renderAll();
+        showToast('✅ تمت إضافة المشروع إلى معرض الأعمال');
+      });
+
+      // Skill Form
+      document.getElementById('adminSkillForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.skills.push({
+          id: 'sk-' + Date.now(),
+          name: document.getElementById('skillNameInput').value.trim(),
+          level: Number(document.getElementById('skillLevelInput').value) || 85
+        });
+        document.getElementById('adminSkillForm').reset();
+        saveState();
+        renderAll();
+        showToast('✅ تمت إضافة المهارة بنجاح');
+      });
+
+      // Contact Form
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.messages.unshift({
+          id: 'msg-' + Date.now(),
+          sender: document.getElementById('msgSenderName').value.trim(),
+          contact: document.getElementById('msgSenderContact').value.trim(),
+          subject: document.getElementById('msgSubject').value.trim(),
+          body: document.getElementById('msgBody').value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        document.getElementById('contactForm').reset();
+        saveState();
+        renderAll();
+        showToast('📨 تم إرسال رسالتك بنجاح وحفظها في لوحة التحكم');
+      });
+
+      // Modal close & interactions
+      document.getElementById('closeArticleModalBtn').addEventListener('click', () => {
+        document.getElementById('articleModal').classList.add('hidden');
+        document.getElementById('articleModal').classList.remove('flex');
+      });
+
+      document.getElementById('modalLikeBtn').addEventListener('click', () => {
+        const post = state.posts.find(p => p.id === activeModalPostId);
+        if (!post) return;
+        post.likes = (Number(post.likes) || 0) + 1;
+        document.getElementById('modalLikeCount').textContent = post.likes;
+        saveState();
+        renderAll();
+        showToast('❤️ شكراً لتفاعلك مع المقال!');
+      });
+
+      document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
+        if (activeModalPostId) window.toggleBookmark(activeModalPostId);
+      });
+
+      document.getElementById('modalCommentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const post = state.posts.find(p => p.id === activeModalPostId);
+        if (!post) return;
+        post.comments = post.comments || [];
+        post.comments.push({
+          author: document.getElementById('commentAuthorInput').value.trim(),
+          text: document.getElementById('commentTextInput').value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        document.getElementById('modalCommentForm').reset();
+        saveState();
+        renderModalComments(post);
+        showToast('💬 تم نشر تعليقك بنجاح');
+      });
+
+      // Bookmarks Modal
+      document.getElementById('bookmarksOpenBtn').addEventListener('click', () => {
+        const container = document.getElementById('bookmarksListContainer');
+        const savedPosts = state.posts.filter(p => state.bookmarks.includes(p.id));
+        if (savedPosts.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">لا توجد مقالات محفوظة في المفضلة حالياً.</p>`;
+        } else {
+          container.innerHTML = savedPosts.map(p => `
+            <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm cursor-pointer hover:text-indigo-700" onclick="document.getElementById('bookmarksModal').classList.add('hidden'); openArticleModal('${p.id}')">${p.title}</div>
+                <div class="text-xs text-slate-400">${p.category} | 📅 ${p.date}</div>
+              </div>
+              <button type="button" onclick="toggleBookmark('${p.id}'); document.getElementById('bookmarksOpenBtn').click();" class="text-xs text-rose-600 font-bold">إزالة</button>
+            </div>
+          `).join('');
+        }
+        document.getElementById('bookmarksModal').classList.remove('hidden');
+        document.getElementById('bookmarksModal').classList.add('flex');
+      });
+
+      document.getElementById('closeBookmarksModalBtn').addEventListener('click', () => {
+        document.getElementById('bookmarksModal').classList.add('hidden');
+        document.getElementById('bookmarksModal').classList.remove('flex');
+      });
+
+      // Export & Import JSON
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+        const a = document.createElement('a');
+        a.setAttribute('href', dataStr);
+        a.setAttribute('download', 'mazen_alasbili_blog_backup.json');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('📥 تم تصدير نسخة احتياطية كاملة من بيانات المدونة');
+      });
+
+      document.getElementById('importDataInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            constimported = JSON.parse(ev.target.result);
+            if (constimported && constimported.profile && Array.isArray(constimported.posts)) {
+              state = constimported;
+              saveState();
+              renderAll();
+              showToast('📤 تم استيراد بيانات المدونة وتحديث الموقع بنجاح!');
+            } else {
+              showToast('❌ ملف JSON غير متوافق مع هيكل المدونة');
+            }
+          } catch (err) {
+            showToast('❌ تعذر قراءة ملف JSON');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        renderAll();
+        showToast('🔄 تمت استعادة البيانات الافتراضية للمدونة');
+      });
+    });
+  </script>
+</body>
+</html>
