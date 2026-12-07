@@ -589,7 +589,7 @@
     <div class="surface-card bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-center">
       <div class="w-14 h-14 mx-auto rounded-2xl hero-eyad text-white flex items-center justify-center text-2xl shadow">🔐</div>
       <h3 class="text-xl font-black">الدخول إلى لوحة تحكم المدونة</h3>
-      <p class="muted-text text-xs text-slate-500">أدخل رمز الحماية (الافتراضي: <span class="font-mono font-bold text-indigo-700">2026</span>) لفتح صلاحيات إضافة وتعديل البيانات</p>
+      <p class="muted-text text-xs text-slate-500">أدخل رمز الحماية الخاص بمدير المدونة لفتح صلاحيات إضافة وتعديل البيانات</p>
       <form id="pinLoginForm" class="space-y-3">
         <input id="pinCodeInput" type="password" placeholder="أدخل رمز الدخول..." required class="input-field w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-bold tracking-widest" />
         <div class="flex items-center gap-2">
@@ -1218,7 +1218,7 @@
           switchView('admin');
           showToast('🔓 مرحباً بك يا مازن في لوحة تحكم مدونتك!');
         } else {
-          showToast('❌ رمز الدخول غير صحيح (الافتراضي: 2026)');
+          showToast('❌ رمز الدخول غير صحيح، يرجى المحاولة مرة أخرى');
         }
       });
 
